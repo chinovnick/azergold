@@ -1,0 +1,59 @@
+
+section{
+    width: 100vw;
+    display: flex;
+
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg,
+            hsl(0, 0%, 100%),
+            #ffedbd,
+            #685d44);
+    padding: 100px 0;
+}
+
+.contact{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    width: 90%; 
+}
+
+.contact p{ 
+    color: #685d44;
+    width: 80%;
+    text-align: start;
+}
+
+.contact-info{
+    display: flex;
+    padding: 60px 0 0 0;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: start;
+    width:90%;
+}
+
+.contact-info p, a{
+    text-decoration: none;
+    color: #685d44;
+    transition-duration: 0.5s;
+}
+
+.contact-info a:hover{
+    color: #ffe29f;
+}
+
+.contact-info p:hover{
+    color: #ffe29f;
+}
+
+.contact-item{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+}

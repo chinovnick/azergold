@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+.about {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding: 80px 150px;
+    background: linear-gradient(135deg,
+            #f5e6b8,
+            #92886d,
+            #473b20);
+}
+
+.about-bg {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.about-bg div {
+    padding: 25px 30px;
+    z-index: 3;
+}
+
+.about-bg p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    font-family: "Playfair Display", serif;
+}
+
+.words {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.words p {
+    font-size: 24px;
+    line-height: 1.7;
+    color: #333;
+    font-family: "Playfair Display", serif;
+    
+}
+
+
+@media (max-width: 768px) {
+    .about-bg {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

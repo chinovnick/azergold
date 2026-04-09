@@ -1,0 +1,39 @@
+$(document).ready(function () {
+    $('#phone_number').inputmask({
+        mask: "+\\9\\94 99 999 99 99",
+        placeholder: " ",
+        showMaskOnFocus: true,
+        showMaskOnHover: false,
+        static: true
+    });
+
+    $("#phone_number").on("input", function (e) {
+        let v = e.target.value.replace(/\s+/g, "");
+        $("#phone_number_hidden").val(v);
+
+        if (v.length >= 6) {
+            let operatorCode = v.substring(4, 6);
+
+            let allowedCodes = ["10", "50", "51", "55", "60", "70", "77", "99"];
+
+            if (!allowedCodes.includes(operatorCode)) {
+                $("#phone_number").css("border", "2px solid red");
+                $("#phone_number").val("");
+                $("#phone_number_hidden").val("");
+                alert("Əlavə etdiyiniz prefix yanlışdır zəhmət olmasa düzgün prefix əlavə edin İcazə verilənlər: 10, 50, 51, 55, 60, 70, 77, 99");
+            } else {
+                $("#phone_number").css("border", "");
+            }
+        }
+    });
+});
+
+
+const products_blur_head = document.querySelector(".products-blur-head");
+const product_blur = document.querySelector(".product-blur");
+
+if(products_blur_head){
+    products_blur_head.addEventListener("click", () => {
+        product_blur.style.display = 'none';
+    });
+}

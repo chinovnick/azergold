@@ -1,0 +1,1223 @@
+// ************************************************
+// Shopping list API
+// ************************************************
+
+var wishlist = (function () {
+    // =============================
+    // Private methods and propeties
+    // =============================
+    list = [];
+
+    // Constructor
+    function Item(id, count) {
+        this.id = id;
+        this.count = count;
+    }
+
+    // Save list
+    function savelist() {
+        localStorage.setItem("wishlist", JSON.stringify(list));
+    }
+
+    // Load list
+    function loadlist() {
+        list = JSON.parse(localStorage.getItem("wishlist"));
+    }
+    if (localStorage.getItem("wishlist") != null) {
+        loadlist();
+    }
+
+    // =============================
+    // Public methods and propeties
+    // =============================
+    var obj = {};
+
+    // Add to list
+    obj.addItemTolist = function (id) {
+        for (var item in list) {
+            if (list[item].id === id) {
+                savelist();
+                return;
+            }
+        }
+        var item = new Item(id);
+        list.push(item);
+        savelist();
+    };
+    // Remove item from list
+    obj.removeItemFromlist = function (id) {
+        for (var item in list) {
+            if (list[item].id === id) {
+                list.splice(item, 1);
+                break;
+            }
+        }
+        savelist();
+    };
+
+    obj.checkWishlist = function (id) {
+        for (var item in list) {
+            if (list[item].id === id) {
+                return false;
+            }
+        }
+        return true;
+    };
+
+    // Remove all items from list
+    obj.removeItemFromlistAll = function (id) {
+        for (var item in list) {
+            if (list[item].id === id) {
+                list.splice(item, 1);
+                break;
+            }
+        }
+        savelist();
+    };
+
+    // Clear list
+    obj.clearlist = function () {
+        list = [];
+        savelist();
+    };
+
+    // Count list
+    obj.totalCount = function () {
+        var totalCount = 0;
+        for (var item in list) {
+            totalCount += 1;
+        }
+        return totalCount;
+    };
+
+    // List list
+    obj.listlist = function () {
+        var listCopy = [];
+        for (i in list) {
+            item = list[i];
+            itemCopy = {};
+            for (p in item) {
+                itemCopy[p] = item[p];
+            }
+            listCopy.push(itemCopy);
+        }
+        return listCopy;
+    };
+
+    // list : Array
+    // Item : Object/Class
+    // addItemTolist : Function
+    // removeItemFromlist : Function
+    // removeItemFromlistAll : Function
+    // clearlist : Function
+    // countlist : Function
+    // totallist : Function
+    // listlist : Function
+    // savelist : Function
+    // loadlist : Function
+    return obj;
+})();
+
+// *****************************************
+// Triggers / Events
+// *****************************************
+// Add item
+$(document).on("click", ".add-to-list", function (event) {
+    event.preventDefault();
+    var locale = $("html").attr("lang");
+    let auth_error = checkauth_errors.filter((e) => e.locale == locale);
+
+    let loginId = $("#checkLogin").val();
+    let c_wishlist = wishlist_add.filter((e) => e.locale == locale);
+    let already = wishlist_already.filter((e) => e.locale == locale);
+    if (loginId) {
+        var id = $(this).data("id");
+        if (!wishlist.checkWishlist(id)) {
+            wishlist.removeItemFromlist(id);
+            Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: already[0].text,
+                showConfirmButton: false,
+                timer: 1500,
+            });
+            displaylist();
+            return false;
+        }
+        wishlist.addItemTolist(id);
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: c_wishlist[0].text,
+            showConfirmButton: false,
+            timer: 1500,
+        });
+        displaylist();
+    } else {
+        Swal.fire({
+            position: "top-end",
+            icon: "error",
+            title: auth_error[0].text,
+            showConfirmButton: false,
+            timer: 1500,
+        });
+    }
+});
+
+// Clear items
+$(".clear-list").click(function () {
+    wishlist.clearlist();
+    displaylist();
+});
+
+let wishlist_already = [
+    {
+        locale: "az",
+        text: "Məhsul uğurla seçilmişlərdən çıxarıldı",
+    },
+    {
+        locale: "en",
+        text: "The product has been successfully removed from the wishlist",
+    },
+];
+
+let see_products = [
+    {
+        locale: "az",
+        text: "Məhsullara bax",
+    },
+    {
+        locale: "en",
+        text: "See products",
+    },
+];
+
+let checkauth_errors = [
+    {
+        locale: "az",
+        text: "Hesabınıza daxil olmalısınız",
+    },
+    {
+        locale: "en",
+        text: "You must be logged in to your account",
+    },
+];
+
+let fullnames = [
+    {
+        locale: "az",
+        text: "Ad və soyadınızı qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your first and last name",
+    },
+];
+
+let names = [
+    {
+        locale: "az",
+        text: "Adnızı qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your first name",
+    },
+];
+
+let lastnames = [
+    {
+        locale: "az",
+        text: "Soyadınızı qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your last name",
+    },
+];
+
+let phones = [
+    {
+        locale: "az",
+        text: "Nömrənizi qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your number",
+    },
+];
+
+let emails = [
+    {
+        locale: "az",
+        text: "E-poçt ünvanınızı qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your email",
+    },
+];
+
+let addresses = [
+    {
+        locale: "az",
+        text: "Ünvanınızı qeyd edin",
+    },
+    {
+        locale: "en",
+        text: "Enter your address",
+    },
+];
+
+let checkeds = [
+    {
+        locale: "az",
+        text: "Xahiş edirik qaydalar ilə tanış olun",
+    },
+    {
+        locale: "en",
+        text: "Please read the rules",
+    },
+];
+
+let no_product = [
+    {
+        locale: "az",
+        text: "Səbətdə məhsul yoxdur",
+    },
+    {
+        locale: "en",
+        text: "There are no products in the cart",
+    },
+];
+
+let check_views = [
+    {
+        locale: "az",
+        text: "Sifarişi tamamla",
+    },
+    {
+        locale: "en",
+        text: "Complete the order",
+    },
+];
+
+let rule_term = [
+    {
+        locale: "az",
+        text: "Gizlilik qaydaları, şərtlərlə tanış olduqdan sonra sifarişi tamamlayın",
+    },
+    {
+        locale: "en",
+        text: "Complete the order after reading the terms and conditions of privacy.",
+    },
+];
+
+let wishlist_add = [
+    {
+        locale: "az",
+        text: "Məhsul istək listənizə uğurla əlavə edildi",
+    },
+    {
+        locale: "en",
+        text: "The product has been successfully added to your wishlist",
+    },
+];
+
+let cart_add = [
+    {
+        locale: "az",
+        text: "Məhsul səbətə uğurla əlavə edildi",
+    },
+    {
+        locale: "en",
+        text: "The product has been successfully added to your add to cart",
+    },
+];
+
+///////////////////////////////////////////////////////   Cart Label Title
+let cart_product_name = [
+    {
+        locale: "az",
+        text: "Məhsulun adı",
+    },
+    {
+        locale: "en",
+        text: "Product name",
+    },
+];
+
+let cart_product_weight = [
+    {
+        locale: "az",
+        text: "Çəki",
+    },
+    {
+        locale: "en",
+        text: "Weight",
+    },
+];
+
+let cart_quantity = [
+    {
+        locale: "az",
+        text: "Miqdar",
+    },
+    {
+        locale: "en",
+        text: "Quantity",
+    },
+];
+
+let cart_price = [
+    {
+        locale: "az",
+        text: "Qiymət",
+    },
+    {
+        locale: "en",
+        text: "Price",
+    },
+];
+
+let cart_qty = [
+    {
+        locale: "az",
+        text: "İtem",
+    },
+    {
+        locale: "en",
+        text: "Quantity",
+    },
+];
+
+let cart_remove = [
+    {
+        locale: "az",
+        text: "Sil",
+    },
+    {
+        locale: "en",
+        text: "Remove",
+    },
+];
+
+function displaylist() {
+    $.ajaxSetup({
+        headers: {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+    });
+    $.ajax({
+        type: "POST",
+        url: "/wishlist/display",
+        async: false,
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+            cart_data: wishlist.listlist(),
+        }),
+        success: function (res) {
+            $("#wishlist-product").html(res.html);
+        },
+        error: function (data) {
+            console.log("Error:", data);
+        },
+    });
+    if (wishlist.totalCount() > 0) {
+        $(".total-count-list").css("display", "flex");
+        $(".total-count-list").html(wishlist.totalCount);
+    } else {
+        $(".total-count-list").css("display", "none");
+    }
+}
+
+// Delete item button
+
+// $(".show-list").on("click", ".delete-item", function (event) {
+//     var id = $(this).data("id");
+//     wishlist.removeItemFromlistAll(id);
+//     displaylist();
+// });
+
+let loginId = $("#checkLogin").val();
+if (loginId) {
+    displaylist();
+} else {
+    $(".total-count-list").css("display", "none");
+}
+
+/////////////////////////////////////////////////////////////////      ADD TO CART      \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+var shoppingCart = (function () {
+    // =============================
+    // Private methods and propeties
+    // =============================
+    cart = [];
+
+    // Constructor
+    function Item(id, count) {
+        this.id = id;
+        this.count = count;
+        this.addedAt = Date.now();
+    }
+
+    // Save cart
+    function saveCart() {
+        localStorage.setItem("shoppingCart", JSON.stringify(cart));
+    }
+
+    // Load cart
+    function loadCart() {
+        const now = Date.now();
+        const savedCart = JSON.parse(localStorage.getItem("shoppingCart"));
+
+        if (!savedCart) return;
+
+        cart = savedCart.filter(item => {
+            if (!item.addedAt) return false;
+            // 15 dəqiqə = 15 * 60 * 1000 = 900000 ms
+            return now - item.addedAt < 15 * 60 * 1000;
+        });
+
+        saveCart(); // сохраняем только актуальные товары
+    }
+    // function loadCart() {
+    //     cart = JSON.parse(localStorage.getItem("shoppingCart"));
+    // }
+    if (localStorage.getItem("shoppingCart") != null) {
+        loadCart();
+    }
+
+    // =============================
+    // Public methods and propeties
+    // =============================
+    var obj = {};
+
+    // Add to cart
+    obj.addItemToCart = function (id, count) {
+        // Check if trying to add product ID 30 when cart is empty
+        if (id == 30 && cart.length === 0) {
+            // alert('Qutu təkbaşına səbətə əlavə edilə bilməz.');
+            return false;
+        }
+
+        for (var item in cart) {
+            if (cart[item].id === id) {
+                cart[item].count += count;
+                cart[item].addedAt = Date.now();
+                saveCart();
+                return;
+            }
+        }
+        var item = new Item(id, count);
+        cart.push(item);
+        saveCart();
+    };
+    // Set count from item
+    obj.setCountForItem = function (id, count) {
+        for (var i in cart) {
+            if (cart[i].id === id) {
+                cart[i].count = count;
+                break;
+            }
+        }
+    };
+    // Remove item from cart
+    obj.removeItemFromCart = function (id) {
+        for (var item in cart) {
+            if (cart[item].id === id) {
+                cart[item].count--;
+                if (cart[item].count === 0) {
+                    cart.splice(item, 1);
+                }
+                break;
+            }
+        }
+        saveCart();
+    };
+
+    // Remove all items from cart
+    obj.removeItemFromCartAll = function (id) {
+        for (var item in cart) {
+            if (cart[item].id === id) {
+                cart.splice(item, 1);
+                break;
+            }
+        }
+        saveCart();
+    };
+
+    // Clear cart
+    obj.clearCart = function () {
+        cart = [];
+        saveCart();
+    };
+
+    // Count cart
+    obj.totalCount = function () {
+        var totalCount = 0;
+        for (var item in cart) {
+            totalCount += cart[item].count;
+        }
+        return totalCount;
+    };
+
+    // List cart
+    obj.listCart = function () {
+        var cartCopy = [];
+        for (i in cart) {
+            item = cart[i];
+            itemCopy = {};
+            for (p in item) {
+                itemCopy[p] = item[p];
+            }
+            // itemCopy.total = Number(item.price * item.count).toFixed(2);
+            cartCopy.push(itemCopy);
+        }
+        return cartCopy;
+    };
+
+    // cart : Array
+    // Item : Object/Class
+    // addItemToCart : Function
+    // removeItemFromCart : Function
+    // removeItemFromCartAll : Function
+    // clearCart : Function
+    // countCart : Function
+    // totalCart : Function
+    // listCart : Function
+    // saveCart : Function
+    // loadCart : Function
+    return obj;
+})();
+
+// *****************************************
+// Triggers / Events
+// *****************************************
+// Add item
+$(document).on("click", ".add-to-cart", function (event) {
+    event.preventDefault();
+    var id = $(this).data("id");
+    var locale = $("html").attr("lang");
+    var qty = $("#quantity-detail").val();
+    if (typeof qty === "undefined") {
+        qty = 1;
+    }
+    console.log(qty);
+    qty = parseInt(qty);
+    let success_cart = cart_add.filter((e) => e.locale == locale);
+
+    // Only show success message if item was actually added
+    var addResult = shoppingCart.addItemToCart(id, qty);
+    if (addResult !== false) {
+        displayCart();
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: success_cart[0].text,
+            showConfirmButton: false,
+            timer: 1500,
+        });
+    }else{
+        Swal.fire({
+            position: "top-end",
+            icon: "error",
+            title: 'Qutu təkbaşına səbətə əlavə edilə bilməz',
+            showConfirmButton: false,
+            timer: 2000,
+        });
+    }
+});
+// buy now rslchp.com
+$(document).on("click", ".buy-now", function (event) {
+
+    shoppingCart.clearCart();
+
+    event.preventDefault();
+    var id = $(this).data("id");
+    var locale = $("html").attr("lang");
+    var qty = $("#quantity-detail").val();
+    if (typeof qty === "undefined") {
+        qty = 1;
+    }
+    console.log(qty);
+    qty = parseInt(qty);
+    let success_cart = cart_add.filter((e) => e.locale == locale);
+    shoppingCart.addItemToCart(id, qty);
+    displayCart();
+
+    location.href = '/sifaris-et';
+
+});
+
+// Clear items
+$(".clear-cart").click(function () {
+    shoppingCart.clearCart();
+    displayCart();
+});
+
+function displayCart() {
+    if (shoppingCart.totalCount() > 0) {
+        var locale = $("html").attr("lang");
+        let c_check = check_views.filter((e) => e.locale == locale);
+        let c_rule = rule_term.filter((e) => e.locale == locale);
+        $("#checkout_view").html(`
+            <hr>
+            <div class="cart-product-all-price d-flex float-right    align-items-center flex-wrap ">
+                <span class="total-cart"></span>
+                <div class="btn-brown-checkout" id="bit_save">
+                    <i class="fas fa-money-bill"></i>
+                    <a href="/sifaris-et">${c_check[0].text}</a>
+                </div>
+            </div>`);
+
+        if (locale == "az") {
+            $("#rule_view").html(`
+                <div class="cart-product-rules text-center">
+                    <p>
+                        <a style="color: #917345;"
+                            href="/qaydalar">${c_rule[0].text}</a>
+
+                    </p>
+                </div>
+            `);
+        } else {
+            $("#rule_view").html(`
+                <div class="cart-product-rules text-center">
+                    <p>
+                        <a style="color: #917345;"
+                            href="/qaydalar">${c_rule[0].text}</a>
+                    </p>
+                </div>
+            `);
+        }
+    } else {
+        var locale = $("html").attr("lang");
+        let c_no_product = no_product.filter((e) => e.locale == locale);
+        let c_see_product = see_products.filter((e) => e.locale == locale);
+        $("#checkout_view").html(`
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-5">
+                ${c_no_product[0].text}
+            </div>
+            <div class="col-12  text-center">
+                <div class="btn-about-link">
+                    <a href="/mehsullar">
+                        ${c_see_product[0].text}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        `);
+        $("#rule_view").html("");
+    }
+    var locale = $("html").attr("lang");
+    let my_data = shoppingCart.listCart();
+    if (my_data.length === 1 && my_data[0].id === 30) {
+        const link = document.querySelector('a[href="/sifaris-et"]');
+        if (link) {
+            link.classList.add('disabled');
+            link.style.pointerEvents = 'none';
+            link.style.opacity = '0.5';
+            link.textContent = 'Bu məhsulu tək sifariş etmək mümkün deyil.';
+        }
+    }
+    let cart_products_name = cart_product_name.filter(
+        (e) => e.locale == locale
+    );
+    let cart_products_weight = cart_product_weight.filter(
+        (e) => e.locale == locale
+    );
+    let cart_prices = cart_price.filter((e) => e.locale == locale);
+    let cart_removes = cart_remove.filter((e) => e.locale == locale);
+    let cart_quantitys = cart_quantity.filter((e) => e.locale == locale);
+    $.ajaxSetup({
+        headers: {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+    });
+    $.ajax({
+        type: "POST",
+        url: "/cart/display",
+        async: false,
+        dataType: "json",
+        contentType: "application/json",
+        data: JSON.stringify({
+            cart_data: my_data.map((a) => a.id),
+        }),
+        success: function (data) {
+            // console.log(data.products);
+
+            var dataArray = [];
+            //send reguest to controller check price and isActive "mysql"
+            for (var i in data.products) {
+                dataArray.push(data.products[i].id);
+            }
+            // console.log(dataArray);
+            var responseArray = [];
+
+            $.ajax({
+                type: "POST",
+                url: "/cart/check",
+                async: false,
+                dataType: "json",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    items: dataArray,
+                }),
+                success: function (response) {
+                    var json = response;
+                    json.forEach(function (item) {
+                        responseArray.push(item);
+                    });
+                },
+            });
+
+            var total_amount = 0;
+            var output = "";
+            var output1 = "";
+            for (var i in responseArray) {
+                let json = shoppingCart.listCart();
+
+                json.forEach((item) => {
+                    if (item.id == data.products[i].id) {
+                        var count = item.count;
+
+                        if (data.products[i].isActive == "0") {
+                            var id = data.products[i].id;
+                            shoppingCart.removeItemFromCartAll(id);
+
+                            call(displayCart);
+                        }
+
+                        output += `
+
+                        <div class="col-12">
+                            <div class="cart-product my-3">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-2 col-md-12 col-12">
+                                        <div class="cart-product-img">
+                                            <img src="storage/${data.products[
+                                                i
+                                            ].thumbnail.substring(6)}" alt=${
+                            data.products[i].title[locale]
+                        }">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-10 col-md-12 col-12">
+                                        <div class="cart-product-content ml-2">
+                                            <div class="cart-product-bottom">
+                                                <div class="table-responsive shop_cart_table">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th data-label="${
+                                                                    cart_products_name[0]
+                                                                        .text
+                                                                }" class="product-name">
+                                                                    ${
+                                                                        cart_products_name[0]
+                                                                            .text
+                                                                    }</th>
+                                                                <th data-label="${
+                                                                    cart_products_weight[0]
+                                                                        .text
+                                                                }" class="product-weight">
+                                                                    ${
+                                                                        cart_products_weight[0]
+                                                                            .text
+                                                                    } </th>
+                                                                <th data-label="${
+                                                                    cart_quantitys[0]
+                                                                        .text
+                                                                }" class="product-add-qty">
+                                                                    ${
+                                                                        cart_quantitys[0]
+                                                                            .text
+                                                                    }</th>
+                                                                <th data-label="${
+                                                                    cart_prices[0]
+                                                                        .text
+                                                                }" class="product-price">
+                                                                    ${
+                                                                        cart_prices[0]
+                                                                            .text
+                                                                    }</th>
+                                                                <th data-label="${
+                                                                    cart_removes[0]
+                                                                        .text
+                                                                }" class="product-weight">
+                                                                    <button style="background: transparent" type="submit" class="btn btn-sm delete-item" data-id="${
+                                                                        data
+                                                                            .products[
+                                                                            i
+                                                                        ].id
+                                                                    }">
+                                                                        <i class="fa fa-trash" style="font-size:15px; color:#545454"></i>
+                                                                    </button>
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td class="product-name pt-3" data-label="${
+                                                                    cart_products_name[0]
+                                                                        .text
+                                                                }"
+                                                                    data-title="Product">
+                                                                    <a href="/mehsul/${
+                                                                        data
+                                                                            .products[
+                                                                            i
+                                                                        ].id
+                                                                    }">
+                                                                        ${
+                                                                            data
+                                                                                .products[
+                                                                                i
+                                                                            ]
+                                                                                .title[
+                                                                                locale
+                                                                            ]
+                                                                        }
+                                                                    </a>
+                                                                </td>
+                                                                <td class="product-price pt-3" data-label="${
+                                                                    cart_product_weight[0]
+                                                                        .text
+                                                                }" data-title="${
+                            cart_product_weight[0].text
+                        }">
+                                                                    <span>${
+                                                                        data
+                                                                            .products[
+                                                                            i
+                                                                        ]
+                                                                            .categories
+                                                                            .length >
+                                                                        0
+                                                                            ? data
+                                                                                  .products[
+                                                                                  i
+                                                                              ]
+                                                                                  .categories[1]
+                                                                                  .name[
+                                                                                  locale
+                                                                              ]
+                                                                            : "-"
+                                                                    }</span>
+                                                                </td>
+                                                                <td class="product-add-qty pt-3 " data-label=${
+                                                                    cart_quantitys[0]
+                                                                        .text
+                                                                }" data-title="${
+                            cart_quantitys[0].text
+                        }">
+                                                                   <div  class="d-flex justify-content-end align-items-center">
+                                                                   <a class='minus-item btn  btn-sm' data-id="${
+                                                                       data
+                                                                           .products[
+                                                                           i
+                                                                       ].id
+                                                                   }">-</a>
+                                                                   <p class='mx-3'>${count}</p>
+                                                                   <a class='plus-item btn  btn-sm' data-id="${
+                                                                       data
+                                                                           .products[
+                                                                           i
+                                                                       ].id
+                                                                   }" data-qty="${count}">+</a>
+                                                                   </div>
+                                                                </td>
+                                                                <td class="product-price pt-3" data-label="${
+                                                                    cart_prices[0]
+                                                                        .text
+                                                                }" data-title="Price">
+                                                                    <span>${(
+                                                                        data
+                                                                            .products[
+                                                                            i
+                                                                        ]
+                                                                            .price *
+                                                                        count
+                                                                    ).toFixed(
+                                                                        2
+                                                                    )} ₼</span>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                        output1 += `
+                          <li>${data.products[i].title[locale]} ${
+                            data.products[i].categories.length > 0
+                                ? data.products[i].categories[0].name[locale]
+                                : ""
+                        } ${
+                            data.products[i].categories.length > 0
+                                ? data.products[i].categories[1].name[locale]
+                                : ""
+                        } ${count} (${cart_qty[0].text})</li>
+                        `;
+                        total_amount += data.products[i].price * count;
+                    }
+                });
+            }
+            $(".show-cart").html(output);
+            $(".inform-checkout").html(output1);
+            $(".total-cart").html(total_amount.toFixed(2) + " ₼");
+            $(".total-order").html(total_amount.toFixed(2) + " Azn");
+            $(".total-count-cart").html(shoppingCart.totalCount);
+
+            if (shoppingCart.totalCount() > 0) {
+                $(".total-count").css("display", "flex");
+                $(".total-count").html(shoppingCart.totalCount);
+            } else {
+                $(".total-count").css("display", "none");
+            }
+            $(".checkout_post").click(function () {
+                const address = $("#address").val();
+                const note = $("#note").val();
+                const total_price = total_amount;
+                var locale = $("html").attr("lang");
+                if (!address || address.length === 0) {
+                    let c_address = addresses.filter((e) => e.locale == locale);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_address[0].text,
+                    });
+                    // alert(c_address[0].text);
+                    return false;
+                }
+                if (!$("#check").is(":checked")) {
+                    let c_check = checkeds.filter((e) => e.locale == locale);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_check[0].text,
+                    });
+                    // alert(c_check[0].text);
+                    return false;
+                }
+
+                var city = document.getElementById("selectCity").value;
+                let resault = {
+                    address: address,
+                    note: note,
+                    total: total_price,
+                    city: city,
+                    check: check,
+                    payment: 2,
+                    data: shoppingCart.listCart(),
+                };
+
+                let cart_data = JSON.stringify(resault);
+                $.ajaxSetup({
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                            "content"
+                        ),
+                    },
+                });
+                $.ajax({
+                    type: "POST",
+                    url: "/order/store",
+                    async: false,
+                    dataType: "json",
+                    contentType: "application/json",
+                    data: cart_data,
+                    success: function (data) {
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 2500,
+                        });
+                        shoppingCart.clearCart();
+                        window.location.href = data.data;
+                        // setTimeout(function () {
+                        //     window.location.href = '/';
+                        // }, 2500);
+                    },
+                    error: function (data) {
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: data.eror,
+                            showConfirmButton: false,
+                            timer: 2500,
+                        });
+                    },
+                });
+            });
+            $(".check_post").click(function () {
+                const name = $("#name").val();
+                const lastname = $("#lastname").val();
+                const phone = $("#phone").val();
+                const address = $("#address").val();
+                const email = $("#email").val();
+                const note = $("#note").val();
+                const total_price = total_amount;
+                var locale = $("html").attr("lang");
+                if (!name || name.length === 0) {
+                    let c_name = names.filter((e) => e.locale == locale);
+                    // alert(c_name[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_name[0].text,
+                    });
+                    return false;
+                }
+                if (!lastname || lastname.length === 0) {
+                    let c_lastname = lastnames.filter(
+                        (e) => e.locale == locale
+                    );
+                    // alert(c_lastname[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_lastname[0].text,
+                    });
+                    return false;
+                }
+                if (!phone || phone.length === 0) {
+                    let c_phone = phones.filter((e) => e.locale == locale);
+                    // alert(c_phone[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_phone[0].text,
+                    });
+                    return false;
+                }
+                if (!email || email.length === 0) {
+                    let c_email = emails.filter((e) => e.locale == locale);
+                    // alert(c_email[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_email[0].text,
+                    });
+                    return false;
+                }
+                if (!address || address.length === 0) {
+                    let c_address = addresses.filter((e) => e.locale == locale);
+                    // alert(c_address[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_address[0].text,
+                    });
+                    return false;
+                }
+                if (!$("#check").is(":checked")) {
+                    let c_check = checkeds.filter((e) => e.locale == locale);
+                    // alert(c_check[0].text);
+                    Swal.fire({
+                        icon: "error",
+                        text: c_check[0].text,
+                    });
+                    return false;
+                }
+
+                var city = document.getElementById("selectCity").value;
+                let resault = {
+                    name: name,
+                    lastname: lastname,
+                    phone: phone,
+                    address: address,
+                    email: email,
+                    note: note,
+                    total: total_price,
+                    city: city,
+                    check: check,
+                    payment: 2,
+                    total: total_amount,
+                    data: shoppingCart.listCart(),
+                };
+
+                let cart_data = JSON.stringify(resault);
+                $.ajaxSetup({
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                            "content"
+                        ),
+                    },
+                });
+                $.ajax({
+                    type: "POST",
+                    url: "/order/non-register/store",
+                    async: false,
+                    dataType: "json",
+                    contentType: "application/json",
+                    data: cart_data,
+                    success: function (data) {
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 2500,
+                        });
+                        shoppingCart.clearCart();
+                        // setTimeout(function () {
+                        window.location.href = data.data;
+                        // });
+                    },
+                    error: function (data) {
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: data.error,
+                            showConfirmButton: false,
+                            timer: 2500,
+                        });
+                    },
+                });
+            });
+        },
+    });
+}
+
+// Delete item button
+
+$(".show-cart").on("click", ".delete-item", function (event) {
+    var id = $(this).data("id");
+    shoppingCart.removeItemFromCartAll(id);
+    displayCart();
+});
+
+// -1
+$(".show-cart").on("click", ".minus-item", function (event) {
+    var id = $(this).data("id");
+    shoppingCart.removeItemFromCart(id);
+    displayCart();
+});
+// +1
+$(".show-cart").on("click", ".plus-item", function (event) {
+    var id = $(this).data("id");
+    var qty = $(this).data("qty");
+    var locale = $("html").attr("lang");
+    let new_shopping = JSON.parse(localStorage.getItem("shoppingCart"));
+    for (let index = 0; index < new_shopping.length; index++) {
+        if (new_shopping[index].id == id) {
+            shoppingCart.addItemToCart(id, 1);
+            displayCart();
+        }
+    }
+});
+
+// Item count input
+$(".show-cart").on("change", ".item-count", function (event) {
+    var id = $(this).data("id");
+    var count = Number($(this).val());
+    shoppingCart.setCountForItem(id, count);
+    displayCart();
+});
+
+displayCart();

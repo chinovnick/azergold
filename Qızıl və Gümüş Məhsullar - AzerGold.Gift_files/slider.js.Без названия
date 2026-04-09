@@ -1,0 +1,71 @@
+$('.home-slider').slick({
+    dots: true,
+});
+$('.swiper-detail').slick({
+    dots: true,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    responsive: [
+        {
+            breakpoint: 576,
+            settings: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+            },
+        },
+        {
+            breakpoint: 992,
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 1,
+            },
+        },
+    ],
+});
+$('.swiper-top').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    asNavFor: '.swiper-bottom',
+    autoplay: true,
+    lazyLoad: 'ondemand',
+    autoplaySpeed: 3000,
+});
+$('.swiper-bottom').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true,
+    focusOnSelect: true,
+    asNavFor: '.swiper-top',
+    responsive: [
+        {
+            breakpoint: 992,
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 1,
+            },
+        },
+    ],
+});
+$('.swiper-bottom1').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true,
+    asNavFor: '.swiper-top',
+    responsive: [
+        {
+            breakpoint: 992,
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 1,
+            },
+        },
+    ],
+});
+
+
+$('.feature-slider').slick({
+        fade: true,
+        autoplaySpeed: 2000,
+        autoplay: true,
+        dots: true,
+});
